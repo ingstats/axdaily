@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "title": "금융권 AI 관련 규제·제도 추적",
- "last_checked": "2026-11-23",
+ "last_checked": "2026-11-30",
  "stages": [
   "추진 발표",
   "예고·국회 제출",
@@ -214,9 +214,9 @@
    ],
    "next": {
     "when": "2027년 1분기",
-    "text": "시행 예정",
-    "source_type": "언론",
-    "url": "https://www.dt.co.kr/article/12095814"
+    "text": "시행 목표",
+    "source_type": "공식",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148975994"
    }
   },
   {
@@ -357,10 +357,17 @@
    "date": "2026-11-18",
    "title": "AI 해킹 위협에 금융권 보안 ‘고삐’…대형사 취약점 점검 연 2회로 확대",
    "label": "전자금융감독규정 개정 일정 보도"
+  },
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148975994": {
+   "org": "금융위원회",
+   "type": "정책브리핑",
+   "date": "2026-11-18",
+   "title": "대형 금융사 보안 취약점 점검 연 2회로…연결 시스템도 전수점검",
+   "label": "대형 금융사 취약점 점검 연 2회 확대 정책브리핑"
   }
  },
  "derived": {
-  "computed_on": "2026-11-23",
+  "computed_on": "2026-11-30",
   "rows": [
    {
     "id": "ai-basic-act",
