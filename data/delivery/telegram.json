@@ -6,6 +6,12 @@
    "hash": "34750f8557210bc6",
    "sent_at": "2026-12-02T14:17:39+09:00",
    "edited_at": null
+  },
+  "2026-12-03": {
+   "message_id": 4,
+   "hash": "e0f9f866ffac6fd8",
+   "sent_at": "2026-12-03T08:00:01+09:00",
+   "edited_at": null
   }
  },
  "check": {
@@ -13,12 +19,12 @@
   "bot": "@axdaily_report_bot",
   "chat": "@axdaily_report",
   "title": "AX Daily Report",
-  "subscribers": 2,
+  "subscribers": 3,
   "error": null,
-  "at": "2026-12-02T14:17:38+09:00"
+  "at": "2026-12-03T07:50:00+09:00"
  },
  "last": {
-  "at": "2026-12-02T14:17:39+09:00",
-  "result": "2026-12-02 게시"
+  "at": "2026-12-03T08:00:01+09:00",
+  "result": "2026-12-03 게시"
  }
 }
