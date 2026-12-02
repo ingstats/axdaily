@@ -1,0 +1,29 @@
+name: KOFIA 접속 시험
+# 금융투자협회 채권정보센터가 GitHub Actions(해외 데이터센터)에서 열리는지 확인하는 일회성 시험. 수동 실행 전용, 아무것도 커밋하지 않음.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 시험
+        shell: bash
+        run: |
+          set +e
+          echo "러너 바깥 주소: $(curl -sS -m 10 https://api.ipify.org)"
+          for u in https://ecos.bok.or.kr/ https://www.kofia.or.kr/ https://www.kofiabond.or.kr/; do
+            r=$(curl -sS -m 20 -o /dev/null -w '%{http_code} %{time_total}s' "$u" 2>&1)
+            echo "GET $u -> $r"
+          done
+          D=$(TZ=Asia/Seoul date -d 'yesterday' +%Y%m%d)
+          BODY="<?xml version=\"1.0\" encoding=\"utf-8\"?><message><proframeHeader><pfmAppName>BIS-KOFIABOND</pfmAppName><pfmSvcName>BISBndSrtPrcSrchSO</pfmSvcName><pfmFnName>selectDay</pfmFnName></proframeHeader><systemHeader></systemHeader><BISBndSrtPrcDayDTO><standardDt>$D</standardDt><reportCompCd>A20000</reportCompCd><applyGbCd>C00</applyGbCd><val1>A10002</val1><val2>A10003</val2><val3>A10004</val3><val4>A10005</val4><val5>A10006</val5></BISBndSrtPrcDayDTO></message>"
+          curl -sS -m 30 -o out.xml -w 'POST 시가평가 selectDay %{http_code} %{time_total}s\n' \
+            -H 'Content-Type: application/xml; charset=UTF-8' \
+            -H 'Referer: https://www.kofiabond.or.kr/websquare/websquare.html?w2xPath=/xml/subMain.xml' \
+            --data-binary "$BODY" https://www.kofiabond.or.kr/proframeWeb/XMLSERVICES/ 2>&1
+          echo "기준일 $D 응답 행 수: $(grep -o '<BISBndSrtPrcDayDTO>' out.xml 2>/dev/null | wc -l)"
+          echo "여전채 AA- 행 있음: $(grep -c '6010123' out.xml 2>/dev/null)"
+          echo "=== 결과 끝 ==="
