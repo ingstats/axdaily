@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-tg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -75,6 +75,14 @@
   .kk-open{flex:none;font:inherit;font-size:15px;font-weight:700;color:var(--white);background:var(--hana-text);border:0;padding:8px 16px;border-radius:4px;min-height:36px;cursor:pointer;white-space:nowrap}
   .kk-open:hover{background:var(--ink)}
   .kk-open .s{display:none}
+  /* 텔레그램으로 받기: 채널 링크(data/meta.json telegram 값이 있을 때만 보임) */
+  .subs{display:flex;align-items:center;gap:8px;flex:none}
+  .tg-open{flex:none;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;font-size:15px;font-weight:700;color:var(--hana-text);background:var(--white);border:1px solid var(--hana-text);padding:7px 14px;border-radius:4px;min-height:36px;text-decoration:none;white-space:nowrap}
+  .tg-open:hover{background:var(--g-50)}
+  .tg-open svg{width:16px;height:16px;flex:none}
+  .tg-open .s{display:none}
+  .no-tg .tg-open,.no-tg [data-tg]{display:none!important}
+  .no-kk .ft-sep{display:none}
   dialog.kk{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;padding:0;border-radius:var(--r-md);color:var(--body);background:var(--white);box-shadow:0 16px 48px rgba(17,17,17,.22)}
   dialog.kk::backdrop{background:rgba(17,17,17,.45)}
   .kk-in{padding:28px 28px 20px}
@@ -103,11 +111,14 @@
   .kk-kakao{display:flex;justify-content:center;align-items:center;min-height:50px;margin-top:16px;border-radius:4px;background:#FEE500;color:#191919;font-size:16px;font-weight:700;text-decoration:none}
   .kk .kk-lv,.ft-kk{display:inline;min-height:0;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
   .kk .kk-note{margin-top:16px}
-  @media (max-width:640px){.kk-open .l{display:none}.kk-open .s{display:inline}}
+  @media (max-width:640px){.kk-open .l{display:none}.kk-open .s{display:inline}.tg-open .l{display:none}.tg-open .s{display:inline}}
   @media (max-width:560px){
     header.top .wrap{flex-wrap:wrap;padding:10px 20px 0;gap:0 12px;min-height:0}
     header.top .site{flex:0 1 auto;min-width:0}
-    header.top .kk-open{order:1;margin-left:auto;font-size:13px;padding:6px 10px;min-height:32px}
+    header.top .subs{order:1;margin-left:auto;gap:6px}
+    header.top .kk-open{font-size:13px;padding:6px 10px;min-height:32px}
+    header.top .tg-open{justify-content:center;width:32px;min-height:32px;padding:0}
+    header.top .tg-open .s{display:none}
     header.top .views{order:2;margin-left:0;width:100%;gap:20px}
     header.top .views a{min-height:44px}
     .kk-in{padding:24px 20px 16px}
@@ -522,6 +533,8 @@
   .cta-card .sh{font-size:22px;color:var(--white)}
   .cta-card .lede{margin-top:6px;max-width:520px;font-size:15px;line-height:1.6;color:var(--on-dark-2)}
   .cta-card .btn{margin-top:24px}
+  .cta-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .cta-act .btn{margin-top:0}
   /* 말풍선 캐릭터: 어깨선이 칸 아래 끝에 닿고, 말풍선은 칸 위로 살짝 솟음 */
   .cta-art{position:relative;align-self:stretch}
   .talk{position:absolute;left:0;bottom:-36px;width:100%;container-type:inline-size}
@@ -540,7 +553,7 @@
   .wordmark{margin:64px 0 0;font-size:clamp(80px, 18vw, 240px);line-height:.9;font-weight:700;letter-spacing:-0.04em;white-space:nowrap;overflow:hidden;color:transparent;background:var(--grad-word);-webkit-background-clip:text;background-clip:text;user-select:none}
   .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:24px;padding-top:20px;border-top:1px solid var(--on-dark-line);font-size:13px;line-height:1.7;color:var(--on-dark-3)}
   .ft-bot p{margin:0}
-  footer .ft-kk{color:var(--white);text-decoration:underline;text-underline-offset:3px}
+  footer .ft-kk,footer .ft-tg{color:var(--white);text-decoration:underline;text-underline-offset:3px}
 
   /* 제도·지정 현황: 본문 폭 */
   .dv{padding-bottom:16px}
@@ -592,6 +605,8 @@
     .cta-card .lede{margin-top:4px;font-size:13px;line-height:1.55}
     .cta-card .btn{width:100%;min-width:0;max-width:240px;height:44px;margin-top:16px;padding:0 4px 0 16px;font-size:15px}
     .cta-card .btn .arw{width:36px;height:36px}
+    .cta-act{margin-top:16px;gap:8px}
+    .cta-act .btn{margin-top:0}
     footer .wrap{padding-top:40px;padding-bottom:24px}
     .ft-top{gap:16px}
     .ft-name{font-size:17px}
@@ -653,7 +668,10 @@
       <a id="v-data" href="#data">제도·지정 현황</a>
     </nav>
     <a class="join" id="join" href="#" hidden>구독하기</a>
-    <button type="button" class="kk-open" id="kk-open" aria-haspopup="dialog"><span class="l">카카오톡으로 받기</span><span class="s">카톡 받기</span></button>
+    <div class="subs">
+      <button type="button" class="kk-open" id="kk-open" aria-haspopup="dialog"><span class="l">카카오톡으로 받기</span><span class="s">카톡 받기</span></button>
+      <a class="tg-open" id="tg-open" data-tg href="#" target="_blank" rel="noopener" aria-label="텔레그램으로 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span class="l">텔레그램으로 받기</span><span class="s">텔레그램</span></a>
+    </div>
   </div>
 </header>
 <div class="hero-zone">
@@ -776,6 +794,30 @@
 }
 </script>
 
+<script>
+/* 텔레그램 채널: data/meta.json telegram(공개 채널 주소)이 있으면 버튼을 보이고, 구독 띠 문구를 카카오 설정 여부에 맞춘다 */
+function tgUrl(m) {
+  const ch = String((m && m.telegram) || '').trim().replace(/^(https?:\/\/)?t\.me\//, '').replace(/^@/, '');
+  return /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(ch) ? 'https://t.me/' + ch : '';
+}
+fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
+  const url = tgUrl(m);
+  if (!url) return;
+  const kk = ('kakao_api' in m) ? !!m.kakao_api : true;   // axdaily.site는 발송기 주소가 페이지에 들어 있음
+  document.querySelectorAll('a[data-tg]').forEach(a => { a.href = url; });
+  document.documentElement.classList.remove('no-tg');
+  const t = document.getElementById('cta-t'), lede = document.querySelector('.cta-card .lede'), kb = document.getElementById('cta-kk');
+  if (kk) {
+    t.textContent = '매일 받아 보기';
+    lede.textContent = '평일 오전 8시, 그날 호의 핵심 요약을 카카오톡 또는 텔레그램으로 보내 드립니다.';
+    kb.textContent = '카카오톡 신청';
+  } else {
+    t.textContent = '텔레그램으로 매일 받기';
+    lede.textContent = '평일 오전 8시, 그날 호의 핵심 요약을 텔레그램 채널로 보내 드립니다.';
+  }
+}).catch(() => {});
+</script>
+
 <section class="cta-band" aria-labelledby="cta-t">
   <div class="wrap">
     <div class="cta-card on-dark">
@@ -783,7 +825,10 @@
       <div>
         <h2 class="sh" id="cta-t">카카오톡으로 매일 받기</h2>
         <p class="lede">평일 오전 8시, 그날 호의 핵심 요약을 카카오톡으로 보내 드립니다.</p>
-        <button type="button" class="btn btn-sec" data-kk aria-haspopup="dialog">신청하기<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></button>
+        <div class="cta-act">
+          <button type="button" class="btn btn-sec" data-kk aria-haspopup="dialog"><span id="cta-kk">신청하기</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></button>
+          <a class="btn btn-sec" data-tg href="#" target="_blank" rel="noopener">텔레그램 채널 참여<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        </div>
       </div>
       <div class="cta-art" aria-hidden="true">
         <span class="talk"><img src="img/talk.webp" width="480" height="607" alt="" loading="lazy" decoding="async"><span class="bub">8시 도착!</span></span>
@@ -840,7 +885,7 @@
     }
     $('foot').innerHTML = `
       <p class="wordmark" aria-hidden="true">${esc(meta.cover_word || 'AX')} Daily</p>
-      <div class="ft-bot"><p>본 자료는 언론 보도와 공공기관 발표 자료를 요약·정리한 것으로, 기사 원문의 저작권은 각 언론사에 있습니다.</p><p>카카오톡으로 매일 받기: <button type="button" class="ft-kk" data-kk aria-haspopup="dialog">신청하기</button></p></div>`;
+      <div class="ft-bot"><p>본 자료는 언론 보도와 공공기관 발표 자료를 요약·정리한 것으로, 기사 원문의 저작권은 각 언론사에 있습니다.</p><p><span class="ft-kks">카카오톡으로 매일 받기: <button type="button" class="ft-kk" data-kk aria-haspopup="dialog">신청하기</button></span>${tgUrl(meta) ? `<span data-tg><span class="ft-sep"> · </span>텔레그램: <a class="ft-tg" href="${tgUrl(meta)}" target="_blank" rel="noopener">채널 참여</a></span>` : ''}</p></div>`;
   }
 
   function setView(v){

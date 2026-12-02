@@ -1,0 +1,64 @@
+# 텔레그램 채널 발송 — 오늘 호가 올라오면 실행해 평일 08:00(KST)에 채널에 게시한다. (tools/telegram.py)
+# data/meta.json에 telegram 채널이 없으면 아무것도 하지 않는다(카카오만 쓰는 저장소).
+# 08:00 전에 발행되면 이 실행이 08:00까지 기다린다. 기다리는 동안 정정 발행이 올라오면 앞 실행은 취소되고 새 실행이 최신본을 게시한다.
+# 봇 토큰은 저장소 비밀값 TELEGRAM_BOT_TOKEN에만 둔다. 실패하면 GitHub가 저장소 주인에게 메일을 보낸다.
+name: 텔레그램 발송
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/issues/**", data/meta.json]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "send: 발송 판단 후 게시 / check: 봇·채널 점검만"
+        type: choice
+        options: [send, check]
+        default: send
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram
+  cancel-in-progress: true
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 발송
+        id: run
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set +e
+          if [ "${{ inputs.mode }}" = "check" ]; then
+            python3 tools/telegram.py --check
+          else
+            python3 tools/telegram.py
+          fi
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: 기록
+        run: |
+          git config user.name "team-daily-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f data/delivery/telegram.json ] || exit 0
+          git add data/delivery/telegram.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "텔레그램 발송 기록 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: 결과
+        if: steps.run.outputs.code != '0'
+        run: |
+          echo "::error::텔레그램 점검 또는 발송에 실패했습니다. 위 '발송' 단계의 '문제:' 줄을 확인하세요."
+          exit 1
