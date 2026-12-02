@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "title": "금융권 AI 관련 규제·제도 추적",
- "last_checked": "2026-11-30",
+ "last_checked": "2026-12-03",
  "stages": [
   "추진 발표",
   "예고·국회 제출",
@@ -164,6 +164,12 @@
      "stage": 1,
      "text": "전면 해제 추진 발표",
      "url": "https://www.fsc.go.kr/no010101/88086"
+    },
+    {
+     "date": "2026-12-01",
+     "stage": 1,
+     "text": "금융권 AX 추진방안에 보안 역량 우수 금융회사 해제 추진 포함",
+     "url": "https://www.fsc.go.kr/no010101/88286"
     }
    ],
    "next": {
@@ -171,6 +177,26 @@
     "text": "세부 방안 마련",
     "source_type": "공식",
     "url": "https://www.fsc.go.kr/no010101/88086"
+   }
+  },
+  {
+   "id": "ai-agent-finance",
+   "name": "AI 에이전트 금융거래 제도화(지급지시업 신설 등)",
+   "owner": "금융위원회",
+   "kind": "제도 개선",
+   "events": [
+    {
+     "date": "2026-12-01",
+     "stage": 1,
+     "text": "금융권 AX 추진방안 발표(기획형 샌드박스 테스트베드·지급지시업 신설)",
+     "url": "https://www.fsc.go.kr/no010101/88286"
+    }
+   ],
+   "next": {
+    "when": "2026년 12월",
+    "text": "민관합동 금융권 AX 추진단 운영 개시(기획형 샌드박스 등 5개 분과)",
+    "source_type": "공식",
+    "url": "https://www.fsc.go.kr/no010101/88286"
    }
   },
   {
@@ -246,6 +272,12 @@
    "label": "11.30.",
    "text": "금융회사 외부접점 전수점검 완료(관리대장 등재분)",
    "url": "https://www.fsc.go.kr/no010101/88086"
+  },
+  {
+   "when": "2026-12",
+   "label": "12월 중",
+   "text": "민관합동 「금융권 AX 추진단」 운영 개시",
+   "url": "https://www.fsc.go.kr/no010101/88286"
   },
   {
    "when": "2026-12",
@@ -364,10 +396,17 @@
    "date": "2026-11-18",
    "title": "대형 금융사 보안 취약점 점검 연 2회로…연결 시스템도 전수점검",
    "label": "대형 금융사 취약점 점검 연 2회 확대 정책브리핑"
+  },
+  "https://www.fsc.go.kr/no010101/88286": {
+   "org": "금융위원회",
+   "type": "보도자료",
+   "date": "2026-12-01",
+   "title": "AI와 금융이 서로의 성장동력이 되는선순환 구조를 만들어 나가겠습니다. - 「AI와 금융이 만드는 새로운 미래를 위한 간담회」 개최",
+   "label": "금융권 AX 추진방안 발표"
   }
  },
  "derived": {
-  "computed_on": "2026-11-30",
+  "computed_on": "2026-12-03",
   "rows": [
    {
     "id": "ai-basic-act",
@@ -408,8 +447,15 @@
     "id": "netsep-full-lift",
     "stage": 1,
     "stage_label": "추진 발표",
-    "last_date": "2026-11-05",
-    "last_text": "전면 해제 추진 발표"
+    "last_date": "2026-12-01",
+    "last_text": "금융권 AX 추진방안에 보안 역량 우수 금융회사 해제 추진 포함"
+   },
+   {
+    "id": "ai-agent-finance",
+    "stage": 1,
+    "stage_label": "추진 발표",
+    "last_date": "2026-12-01",
+    "last_text": "금융권 AX 추진방안 발표(기획형 샌드박스 테스트베드·지급지시업 신설)"
    },
    {
     "id": "digital-fin-safety-act",
@@ -435,10 +481,10 @@
   ],
   "upcoming_active": [
    {
-    "when": "2026-11-30",
-    "label": "11.30.",
-    "text": "금융회사 외부접점 전수점검 완료(관리대장 등재분)",
-    "url": "https://www.fsc.go.kr/no010101/88086"
+    "when": "2026-12",
+    "label": "12월 중",
+    "text": "민관합동 「금융권 AX 추진단」 운영 개시",
+    "url": "https://www.fsc.go.kr/no010101/88286"
    },
    {
     "when": "2026-12",
@@ -460,7 +506,7 @@
    }
   ],
   "by_stage": {
-   "추진 발표": 2,
+   "추진 발표": 3,
    "예고·국회 제출": 2,
    "확정": 0,
    "시행": 5
