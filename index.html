@@ -75,11 +75,12 @@
   .kk-open{flex:none;font:inherit;font-size:15px;font-weight:700;color:var(--white);background:var(--hana-text);border:0;padding:8px 16px;border-radius:4px;min-height:36px;cursor:pointer;white-space:nowrap}
   .kk-open:hover{background:var(--ink)}
   .kk-open .s{display:none}
+  .kk-open{display:inline-flex;align-items:center;gap:6px}
+  .kk-open .sub-bdg.kk.sm{border-radius:5px}
   /* 텔레그램으로 받기: 채널 링크(data/meta.json telegram 값이 있을 때만 보임) */
   .subs{display:flex;align-items:center;gap:8px;flex:none}
   .tg-open{flex:none;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;font-size:15px;font-weight:700;color:var(--hana-text);background:var(--white);border:1px solid var(--hana-text);padding:7px 14px;border-radius:4px;min-height:36px;text-decoration:none;white-space:nowrap}
   .tg-open:hover{background:var(--g-50)}
-  .tg-open svg{width:16px;height:16px;flex:none}
   .tg-open .s{display:none}
   .no-tg .tg-open,.no-tg [data-tg]{display:none!important}
   .no-kk .ft-sep{display:none}
@@ -117,7 +118,10 @@
     header.top .site{flex:0 1 auto;min-width:0}
     header.top .subs{order:1;margin-left:auto;gap:6px}
     header.top .kk-open{font-size:13px;padding:6px 10px;min-height:32px}
-    header.top .tg-open{justify-content:center;width:32px;min-height:32px;padding:0}
+    header.top .kk-open .sub-bdg{display:none}
+    header.top .tg-open{justify-content:center;width:32px;min-height:32px;padding:0;border:0;background:none}
+    header.top .tg-open .sub-bdg.sm{width:30px;height:30px}
+    header.top .tg-open .sub-bdg.sm svg{width:18px;height:18px}
     header.top .tg-open .s{display:none}
     header.top .views{order:2;margin-left:0;width:100%;gap:20px}
     header.top .views a{min-height:44px}
@@ -534,7 +538,22 @@
   .cta-card .lede{margin-top:6px;max-width:520px;font-size:15px;line-height:1.6;color:var(--on-dark-2)}
   .cta-card .btn{margin-top:24px}
   .cta-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-  .cta-act .btn{margin-top:0}
+  /* 구독 카드: 배지(메신저 표지) + 이름 + 받는 곳. 두 메신저를 같은 크기·같은 무게로 */
+  .sub-opt{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;column-gap:14px;width:272px;box-sizing:border-box;min-height:68px;padding:12px 14px 12px 12px;border:0;border-radius:var(--r-lg);background:var(--white);color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12);transition:background-color .15s,transform .15s}
+  .sub-opt:hover{background:var(--g-50)}
+  .sub-opt:active{transform:translateY(1px)}
+  .sub-opt:focus-visible{outline:3px solid var(--g-300);outline-offset:2px}
+  .sub-opt .t{display:block;font-size:16px;line-height:1.35;font-weight:700;color:var(--ink)}
+  .sub-opt .d{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--sub)}
+  .sub-opt .sub-go{width:20px;height:20px;color:var(--mute);transition:transform .15s,color .15s}
+  .sub-opt:hover .sub-go{transform:translateX(2px);color:var(--hana-text)}
+  .sub-bdg{display:grid;place-items:center;flex:none;width:44px;height:44px}
+  .sub-bdg svg{display:block;width:30px;height:30px}
+  .sub-bdg.kk{border-radius:12px;background:#FEE500}
+  .sub-bdg.tg{border-radius:50%;background:linear-gradient(135deg,#2AABEE,#229ED9)}
+  .sub-bdg.tg svg{width:30px;height:30px;margin-left:-3px}
+  .sub-bdg.sm{width:20px;height:20px}
+  .sub-bdg.sm svg{width:15px;height:15px;margin-left:-1px}
   /* 말풍선 캐릭터: 어깨선이 칸 아래 끝에 닿고, 말풍선은 칸 위로 살짝 솟음 */
   .cta-art{position:relative;align-self:stretch}
   .talk{position:absolute;left:0;bottom:-36px;width:100%;container-type:inline-size}
@@ -605,8 +624,15 @@
     .cta-card .lede{margin-top:4px;font-size:13px;line-height:1.55}
     .cta-card .btn{width:100%;min-width:0;max-width:240px;height:44px;margin-top:16px;padding:0 4px 0 16px;font-size:15px}
     .cta-card .btn .arw{width:36px;height:36px}
-    .cta-act{margin-top:16px;gap:8px}
-    .cta-act .btn{margin-top:0}
+    .cta-act{flex-direction:column;margin-top:16px;gap:8px}
+    .sub-opt{width:100%;max-width:280px;min-height:56px;grid-template-columns:36px minmax(0,1fr) 16px;column-gap:10px;padding:10px 10px 10px 10px}
+    .sub-opt .t{font-size:15px}
+    .sub-opt .d{font-size:12px;margin-top:1px}
+    .sub-opt .sub-go{width:16px;height:16px}
+    .sub-bdg{width:36px;height:36px}
+    .sub-bdg.kk{border-radius:10px}
+    .sub-bdg svg{width:25px;height:25px}
+    .sub-bdg.tg svg{width:25px;height:25px}
     footer .wrap{padding-top:40px;padding-bottom:24px}
     .ft-top{gap:16px}
     .ft-name{font-size:17px}
@@ -669,8 +695,8 @@
     </nav>
     <a class="join" id="join" href="#" hidden>구독하기</a>
     <div class="subs">
-      <button type="button" class="kk-open" id="kk-open" aria-haspopup="dialog"><span class="l">카카오톡으로 받기</span><span class="s">카톡 받기</span></button>
-      <a class="tg-open" id="tg-open" data-tg href="#" target="_blank" rel="noopener" aria-label="텔레그램으로 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span class="l">텔레그램으로 받기</span><span class="s">텔레그램</span></a>
+      <button type="button" class="kk-open" id="kk-open" aria-haspopup="dialog"><span class="sub-bdg kk sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#000" d="M12 3.6c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 3.9c-.1.4.3.7.6.5l4.6-3.1c.3 0 .5.1.8.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.6 12 3.6z"/></svg></span><span class="l">카카오톡으로 받기</span><span class="s">카톡 받기</span></button>
+      <a class="tg-open" id="tg-open" data-tg href="#" target="_blank" rel="noopener" aria-label="텔레그램으로 받기"><span class="sub-bdg tg sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M5.2 11.5 17.6 6.7c.6-.2 1.1.1.9 1l-2.1 9.9c-.2.7-.6.9-1.2.5l-3.3-2.4-1.6 1.5c-.2.2-.3.3-.7.3l.2-3.4 6.2-5.6c.3-.2-.1-.4-.4-.2l-7.6 4.8-3.3-1c-.7-.2-.7-.7.1-1z"/></svg></span><span class="l">텔레그램으로 받기</span><span class="s">텔레그램</span></a>
     </div>
   </div>
 </header>
@@ -806,11 +832,10 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
   const kk = ('kakao_api' in m) ? !!m.kakao_api : true;   // axdaily.site는 발송기 주소가 페이지에 들어 있음
   document.querySelectorAll('a[data-tg]').forEach(a => { a.href = url; });
   document.documentElement.classList.remove('no-tg');
-  const t = document.getElementById('cta-t'), lede = document.querySelector('.cta-card .lede'), kb = document.getElementById('cta-kk');
+  const t = document.getElementById('cta-t'), lede = document.querySelector('.cta-card .lede');
   if (kk) {
     t.textContent = '매일 받아 보기';
     lede.textContent = '평일 오전 8시, 그날 호의 핵심 요약을 카카오톡 또는 텔레그램으로 보내 드립니다.';
-    kb.textContent = '카카오톡 신청';
   } else {
     t.textContent = '텔레그램으로 매일 받기';
     lede.textContent = '평일 오전 8시, 그날 호의 핵심 요약을 텔레그램 채널로 보내 드립니다.';
@@ -826,8 +851,8 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
         <h2 class="sh" id="cta-t">카카오톡으로 매일 받기</h2>
         <p class="lede">평일 오전 8시, 그날 호의 핵심 요약을 카카오톡으로 보내 드립니다.</p>
         <div class="cta-act">
-          <button type="button" class="btn btn-sec" data-kk aria-haspopup="dialog"><span id="cta-kk">신청하기</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></button>
-          <a class="btn btn-sec" data-tg href="#" target="_blank" rel="noopener">텔레그램 채널 참여<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+          <button type="button" class="sub-opt" data-kk aria-haspopup="dialog"><span class="sub-bdg kk" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#000" d="M12 3.6c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 3.9c-.1.4.3.7.6.5l4.6-3.1c.3 0 .5.1.8.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.6 12 3.6z"/></svg></span><span><span class="t">카카오톡으로 받기</span><span class="d">나와의 채팅으로 도착</span></span><svg class="sub-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <a class="sub-opt" data-tg href="#" target="_blank" rel="noopener"><span class="sub-bdg tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M5.2 11.5 17.6 6.7c.6-.2 1.1.1.9 1l-2.1 9.9c-.2.7-.6.9-1.2.5l-3.3-2.4-1.6 1.5c-.2.2-.3.3-.7.3l.2-3.4 6.2-5.6c.3-.2-.1-.4-.4-.2l-7.6 4.8-3.3-1c-.7-.2-.7-.7.1-1z"/></svg></span><span><span class="t">텔레그램으로 받기</span><span class="d">채널 알림으로 도착</span></span><svg class="sub-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         </div>
       </div>
       <div class="cta-art" aria-hidden="true">
