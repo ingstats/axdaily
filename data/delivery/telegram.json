@@ -1,0 +1,24 @@
+{
+ "schema": "ax-telegram/1",
+ "posts": {
+  "2026-12-02": {
+   "message_id": 2,
+   "hash": "34750f8557210bc6",
+   "sent_at": "2026-12-02T14:17:39+09:00",
+   "edited_at": null
+  }
+ },
+ "check": {
+  "ok": true,
+  "bot": "@axdaily_report_bot",
+  "chat": "@axdaily_report",
+  "title": "AX Daily Report",
+  "subscribers": 2,
+  "error": null,
+  "at": "2026-12-02T14:17:38+09:00"
+ },
+ "last": {
+  "at": "2026-12-02T14:17:39+09:00",
+  "result": "2026-12-02 게시"
+ }
+}
