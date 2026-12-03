@@ -1,6 +1,12 @@
 {
  "issues": [
   {
+   "date": "2026-12-04",
+   "status": "final",
+   "issue_no": 12,
+   "title": "[AX Daily Report] 금융결제원, AI 에이전트 결제 검증 허브 구조 공개 외"
+  },
+  {
    "date": "2026-12-03",
    "status": "final",
    "issue_no": 11,
