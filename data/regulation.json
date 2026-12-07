@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "title": "금융권 AI 관련 규제·제도 추적",
- "last_checked": "2026-12-07",
+ "last_checked": "2026-12-08",
  "stages": [
   "추진 발표",
   "예고·국회 제출",
@@ -406,7 +406,7 @@
   }
  },
  "derived": {
-  "computed_on": "2026-12-07",
+  "computed_on": "2026-12-08",
   "rows": [
    {
     "id": "ai-basic-act",

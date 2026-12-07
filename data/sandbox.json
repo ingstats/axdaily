@@ -2,7 +2,7 @@
  "schema_version": 1,
  "title": "생성형 AI 혁신금융서비스 지정 현황",
  "scope": "금융위원회 보도자료에서 생성형 AI 활용이 명시된 혁신금융서비스(망분리 규제 특례) 신규 지정과 지정내용 변경",
- "last_checked": "2026-12-07",
+ "last_checked": "2026-12-08",
  "anchor": {
   "date": "2026-04-15",
   "designated": 169,
@@ -944,7 +944,7 @@
   }
  },
  "derived": {
-  "computed_on": "2026-12-07",
+  "computed_on": "2026-12-08",
   "estimated_total": 214,
   "post_anchor": 45,
   "pre_anchor_named": 135,
